@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>노션 앱으로 이동 중…</title>
+<style>
+  body{font-family:system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;height:100vh;margin:0;text-align:center;background:#fff;color:#222}
+  .btn{margin-top:20px;padding:12px 24px;border-radius:8px;background:#000;color:#fff;text-decoration:none}
+</style>
+</head>
+<body>
+  <h2>노션 앱에서 열립니다…</h2>
+  <p>잠시만 기다려 주세요.</p>
+  <a id="open" class="btn" href="#">앱이 안 열리면 여기를 누르세요</a>
+
+<script>
+  // ▼ 본인의 노션 페이지 주소(https://...)를 넣으세요 ▼
+  const NOTION_WEB_URL = "https://app.notion.com/p/375e9ccafd2980c49052f4923a5f63d0";
+
+  // 앱 호출용 주소: 노션 앱은 www.notion.so 호스트로 딥링크를 인식합니다
+  const noScheme = "www.notion.so/375e9ccafd2980c49052f4923a5f63d0";
+  const appUrl = "notion://" + noScheme;
+  const isAndroid = /Android/i.test(navigator.userAgent);
+
+  // 안드로이드: intent 스킴 (앱이 없으면 웹 주소로 자동 폴백)
+  const androidIntent = "intent://" + noScheme +
+    "#Intent;scheme=notion;package=notion.id;S.browser_fallback_url=" +
+    encodeURIComponent(NOTION_WEB_URL) + ";end";
+
+  const target = isAndroid ? androidIntent : appUrl;
+  document.getElementById("open").href = target;
+
+  // 0.5초 후 앱 자동 호출
+  setTimeout(() => { location.href = target; }, 500);
+
+  // 앱이 안 열려 페이지가 그대로 보이면 3초 후 웹 버전으로 이동
+  setTimeout(() => { if (!document.hidden) location.href = NOTION_WEB_URL; }, 3000);
+</script>
+</body>
+</html>
